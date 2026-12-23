@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en" id="top">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{{ page.description | escape }}">
+  <title>{{ page.title | escape }}{% unless page.url == '/' %} | Peien Xu{% endunless %}</title>
+  <link rel="icon" href="{{ '/assets/waves.svg' | relative_url }}" type="image/svg+xml">
+  <link rel="preload" href="{{ '/assets/fonts/source-serif-4.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}">
+  <script src="{{ '/assets/navigation.js' | relative_url }}" defer></script>
+  {% if page.script %}<script src="{{ '/assets/' | append: page.script | append: '.js' | relative_url }}" defer></script>{% endif %}
+</head>
+
+<body>
+  <a href="#main" class="skip">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="{{ '/' | relative_url }}">
+        <img src="{{ '/assets/waves.svg' | relative_url }}" alt="" width="46" height="38">
+        Peien Xu
+      </a>
+      <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-controls="navigation" aria-expanded="false" hidden>
+        {% include icon.html name="menu" %}{% include icon.html name="close" %}
+      </button>
+      <nav id="navigation" aria-label="Main">
+        {% assign links = 'Home,Research,Presentations,Gallery' | split: ',' %}
+        {% for label in links %}
+          {% assign path = label | downcase | prepend: '/' | append: '/' %}
+          {% if label == 'Home' %}{% assign path = '/' %}{% endif %}
+          <a href="{{ path | relative_url }}"{% if page.url == path %} aria-current="page"{% endif %}>{{ label }}</a>
+        {% endfor %}
+        <a href="#contact" class="contact-link">{% include icon.html name="mail" %}Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    {{ content }}
+  </main>
+
+  <footer id="contact" class="site-footer">
+    <div class="wrap">
+      <h2>Contact</h2>
+      <div class="contact-details">
+        <div>
+          <h3>Email</h3>
+          <a href="mailto:pexu@eps.s.u-tokyo.ac.jp">pexu@eps.s.u-tokyo.ac.jp</a><br>
+          <a href="mailto:pe.xu@outlook.com">pe.xu@outlook.com</a>
+        </div>
+        <div>
+          <h3>Address</h3>
+          <address>820, Sci. 1 (West), The University of Tokyo<br>7-3-1 Hongo, Tokyo 113-0033, Japan</address>
+        </div>
+        <div>
+          <h3>Academic profiles</h3>
+          <a href="https://orcid.org/0000-0001-9953-6582" target="_blank" rel="noopener noreferrer">ORCID {% include icon.html name="external" %}</a><br>
+          <a href="https://www.researchgate.net/profile/Peien-Xu?ev=hdr_xprf" target="_blank" rel="noopener noreferrer">ResearchGate {% include icon.html name="external" %}</a>
+        </div>
+      </div>
+      <div class="copyright">
+        <span>&copy; {{ site.time | date: '%Y' }} Peien Xu</span>
+        <a href="#top">Back to top {% include icon.html name="up" %}</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

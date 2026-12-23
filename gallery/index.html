@@ -1,76 +1,50 @@
 ---
-layout: null
+layout: default
+title: Gallery
+description: Photos from Peien Xu’s research cruises, travels and academic life.
+script: gallery
 ---
-<!DOCTYPE html>
-<html lang="en">
+<div class="page-intro">
+  <div class="wrap">
+    <h1>Gallery</h1>
+    <p>Research cruises, campus life and travels</p>
+  </div>
+</div>
+<div class="wrap section">
+  <section class="gallery-grid" aria-label="Photo gallery">
+    {% assign images = '.jpg,.jpeg,.png,.gif,.webp' | split: ',' %}
+    {% assign files = site.static_files | sort: 'name' %}
+    {% assign cruises = files | where_exp: 'photo', "photo.name contains 'HAKUHO MARU'" %}
+    {% assign photos = cruises | concat: files | uniq %}
+    {% for photo in photos %}
+      {% assign ext = photo.extname | downcase %}
+      {% if photo.path contains '/gallery/' and images contains ext %}
+        {% assign key = photo.basename | slugify %}
+        {% assign caption = site.data.photos[key] | default: photo.basename %}
+        {% assign preview = '/assets/photos/' | append: key | append: '.webp' %}
+        {% assign match = site.static_files | where: 'path', preview | first %}
+        <a class="gallery-item" href="{{ photo.path | relative_url | uri_escape }}" target="_blank" rel="noopener noreferrer">
+          <img src="{{ match.path | default: photo.path | relative_url | uri_escape }}" alt="{{ caption | escape }}" loading="lazy">
+          <span aria-hidden="true">{{ caption | escape }}</span>
+        </a>
+      {% endif %}
+    {% endfor %}
+  </section>
+  <details class="equipment">
+    <summary>Camera &amp; lenses</summary>
+    <p>Nikon Z 8 mirrorless camera with NIKKOR Z 14–24mm f/2.8 S, 24–120mm f/4 S, 100–400mm f/4.5–5.6 VR S and 50mm f/1.8 S lenses.</p>
+  </details>
+</div>
 
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Photo gallery for Peien Xu.">
-  <title>Gallery | Peien Xu</title>
-  <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}">
-</head>
-
-<body>
-  <header class="site-header">
-    <div class="header-inner">
-      <a class="site-brand" href="{{ '/' | relative_url }}">
-        <span class="brand-name">Peien Xu</span>
-        <span class="brand-role">Physical Oceanography | The University of Tokyo</span>
-      </a>
-      <nav class="site-nav" aria-label="Primary navigation">
-        <a href="{{ '/' | relative_url }}">Home</a>
-        <a href="{{ '/research/' | relative_url }}">Research</a>
-        <a href="{{ '/presentations/' | relative_url }}">Presentations</a>
-        <a class="active" href="{{ '/gallery/' | relative_url }}">Gallery</a>
-        <a href="{{ '/#contact' | relative_url }}">Contact</a>
-      </nav>
-    </div>
-  </header>
-
-  <main class="page">
-    <section class="page-title">
-      <p class="eyebrow">Gallery</p>
-      <h1>Field photos</h1>
-      <p>
-        Photographed with a Nikon Z 8 mirrorless camera and NIKKOR Z 14-24mm f/2.8 S,
-        NIKKOR Z 24-120mm f/4 S, NIKKOR Z 100-400mm f/4.5-5.6 VR S, and
-        NIKKOR Z 50mm f/1.8 S lenses.
-      </p>
-    </section>
-
-    <section class="gallery-grid" aria-label="Photo gallery">
-      {% assign gallery_files = site.static_files | sort: "name" %}
-      {% for photo in gallery_files %}
-        {% if photo.path contains "/gallery/" %}
-          {% assign photo_ext = photo.extname | downcase %}
-          {% if photo_ext == ".jpg" or photo_ext == ".jpeg" or photo_ext == ".png" or photo_ext == ".gif" or photo_ext == ".webp" %}
-            <a class="gallery-item" href="{{ photo.path | relative_url | uri_escape }}" target="_blank" rel="noopener noreferrer">
-              <img src="{{ photo.path | relative_url | uri_escape }}" alt="{{ photo.basename | escape }}" loading="lazy">
-              <span class="gallery-caption">{{ photo.basename | escape }}</span>
-            </a>
-          {% endif %}
-        {% endif %}
-      {% endfor %}
-    </section>
-
-    <script>
-      const gallery = document.querySelector(".gallery-grid");
-      const photos = Array.from(gallery.children);
-
-      for (let i = photos.length - 1; i > 0; i -= 1) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [photos[i], photos[j]] = [photos[j], photos[i]];
-      }
-
-      gallery.append(...photos);
-    </script>
-  </main>
-
-  <footer class="site-footer">
-    <p>&copy; 2026 Peien Xu | Gallery | <time datetime="2026-07-27">Last updated: July 27, 2026</time></p>
-  </footer>
-</body>
-
-</html>
+<dialog class="viewer" aria-label="Photo viewer">
+  <button class="circle close" type="button" aria-label="Close photo" autofocus>{% include icon.html name="close" %}</button>
+  <button class="circle previous" type="button" aria-label="Previous photo">{% include icon.html name="previous" %}</button>
+  <figure>
+    <img alt="">
+    <figcaption>
+      <span aria-live="polite"></span>
+      <a target="_blank" rel="noopener noreferrer">Open original {% include icon.html name="external" %}</a>
+    </figcaption>
+  </figure>
+  <button class="circle next" type="button" aria-label="Next photo">{% include icon.html name="next" %}</button>
+</dialog>

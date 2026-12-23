@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 220" fill="none">
+  <defs>
+    <linearGradient id="sea">
+      <stop stop-color="#23869a" stop-opacity="0"/>
+      <stop offset="1" stop-color="#23869a" stop-opacity=".34"/>
+    </linearGradient>
+    <g id="ribbons" stroke="url(#sea)" stroke-width=".9">
+      <path d="M0 150C260 -60 338 308 550 90S845 80 880 200"/>
+      <path d="M0 155C258 -55 340 311 553 94S846 89 880 204"/>
+      <path d="M0 160C256 -50 342 314 556 98S847 98 880 208"/>
+      <path d="M0 165C254 -45 344 317 559 102S848 107 880 212"/>
+    </g>
+  </defs>
+  <use href="#ribbons" x="-24" y="-32"/>
+  <use href="#ribbons" x="-12" y="-16"/>
+  <use href="#ribbons"/>
+  <use href="#ribbons" x="12" y="16"/>
+  <use href="#ribbons" x="24" y="32"/>
+  <use href="#ribbons" x="36" y="48"/>
+  <use href="#ribbons" x="48" y="64"/>
+  <use href="#ribbons" x="60" y="80"/>
+  <use href="#ribbons" x="72" y="96"/>
+</svg>

@@ -1,0 +1,12 @@
+{% assign date_parts = talk.date | split: '-' %}
+<time datetime="{{ talk.date }}">
+  {%- if date_parts.size == 2 -%}
+    {{ talk.date | append: '-01' | date: '%b %Y' }}
+  {%- elsif talk.end -%}
+    {{ talk.date | date: '%b %-d' }}–{{ talk.end | date: '%-d, %Y' }}
+  {%- else -%}
+    {{ talk.date | date: '%b %-d, %Y' }}
+  {%- endif -%}
+</time>
+<span class="format {{ talk.type | downcase }}">{{ talk.type }}{% if talk.number %} #{{ talk.number }}{% endif %}</span>
+{% if talk.role %}<span>{{ talk.role }}</span>{% endif %}

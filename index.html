@@ -1,257 +1,136 @@
 ---
-layout: null
+layout: default
+title: Peien Xu | Physical Oceanography
+description: Peien Xu is a PhD student in physical oceanography at The University of Tokyo studying tropical instability waves, chlorophyll variability and ENSO.
+script: cruise
+cruise:
+  - image: 1
+    caption: R/V Hakuho Maru · Kuroshio region, Japan
+    alt: A rosette water sampler suspended above the ocean at dusk
+  - image: 2
+    caption: On deck · R/V Hakuho Maru
+    alt: The ship’s bow pointing toward islands on the horizon
+  - image: 10
+    caption: Twilight aboard R/V Hakuho Maru
+    alt: A mountain silhouetted on the horizon beyond the ship
 ---
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description"
-    content="Peien Xu is a PhD student in physical oceanography at The University of Tokyo.">
-  <title>Peien Xu | Physical Oceanography</title>
-  <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}">
-</head>
-
-<body>
-  <header class="site-header">
-    <div class="header-inner">
-      <a class="site-brand" href="{{ '/' | relative_url }}">
-        <span class="brand-name">Peien Xu</span>
-        <span class="brand-role">Physical Oceanography | The University of Tokyo</span>
-      </a>
-      <nav class="site-nav" aria-label="Primary navigation">
-        <a class="active" href="{{ '/' | relative_url }}">Home</a>
-        <a href="{{ '/research/' | relative_url }}">Research</a>
-        <a href="{{ '/presentations/' | relative_url }}">Presentations</a>
-        <a href="{{ '/gallery/' | relative_url }}">Gallery</a>
-        <a href="#contact">Contact</a>
-      </nav>
+<section class="hero" aria-labelledby="name">
+  <figure class="cruise" aria-label="Photos from cruise KH-25-1">
+    {% for slide in page.cruise %}
+      {% assign photo = '/assets/photos/r-v-hakuho-maru-' | append: slide.image %}
+      <img src="{{ photo | append: '.webp' | relative_url }}"
+           srcset="{{ photo | append: '.webp' | relative_url }} 1080w, {{ photo | append: '-large.webp' | relative_url }} 2200w"
+           sizes="100vw" alt="{{ slide.alt }}" data-caption="{{ slide.caption }}"
+           {% if forloop.first %}fetchpriority="high"{% else %}loading="lazy" hidden{% endif %}>
+    {% endfor %}
+    <figcaption class="wrap">
+      <a href="{{ '/gallery/' | relative_url }}">{% include icon.html name="camera" %}<span aria-live="polite">{{ page.cruise.first.caption }}</span></a>
+      <div class="slide-buttons" hidden>
+        <button type="button" class="circle" aria-label="Previous cruise photo">{% include icon.html name="previous" %}</button>
+        <button type="button" class="circle" aria-label="Next cruise photo">{% include icon.html name="next" %}</button>
+      </div>
+    </figcaption>
+  </figure>
+  <div class="wrap hero-text">
+    <p class="eyebrow">Physical Oceanography</p>
+    <h1 id="name">Peien Xu</h1>
+    <p class="role">PhD student <span>·</span> The University of Tokyo</p>
+    <p class="intro">I study how tropical instability waves shape chlorophyll variability in the equatorial Pacific and how these changes influence the El Niño–Southern Oscillation (ENSO).</p>
+    <div class="actions">
+      <a class="button primary" href="{{ '/research/' | relative_url }}">View research {% include icon.html name="arrow" %}</a>
+      <a class="button" href="mailto:pexu@eps.s.u-tokyo.ac.jp">{% include icon.html name="mail" %} Email me</a>
     </div>
-  </header>
+  </div>
+</section>
 
-  <main class="page">
-    <section class="home-hero">
-      <div>
-        <p class="eyebrow">PhD student, Physical Oceanography</p>
-        <h1>Peien Xu</h1>
-        <p class="lede">
-          I am a PhD student in the <a href="https://www-aos.eps.s.u-tokyo.ac.jp/index.html" target="_blank"
-            rel="noopener noreferrer">Atmospheric and Oceanic Science Group</a> at The University of Tokyo. My current
-          research focuses on bio-physical coupling of tropical instability wave-scale chlorophyll variability and its
-          role in ENSO.
-        </p>
-        <div class="action-row">
-          <a class="button button-primary" href="mailto:pexu@eps.s.u-tokyo.ac.jp">Email</a>
-          <a class="button" href="{{ '/research/' | relative_url }}">Research</a>
-          <a class="button" href="{{ '/presentations/' | relative_url }}">Presentations</a>
+<section class="wrap section">
+  <div class="section-heading">
+    <h2>Research interests</h2>
+    <a class="more" href="{{ '/research/' | relative_url }}">All research {% include icon.html name="arrow" %}</a>
+  </div>
+  <div class="research-grid">
+    {% for topic in site.data.research %}
+      <a class="interest" href="{{ '/research/' | relative_url }}#{{ topic.id }}">
+        <img src="{{ '/assets/' | append: topic.id | append: '.webp' | relative_url }}" alt="" width="960" height="420">
+        <h3>{{ topic.title }}</h3>
+        <p>{{ topic.summary }}</p>
+      </a>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="recent">
+  <div class="wrap section">
+    <div class="section-heading">
+      <h2>Recent presentations</h2>
+      <a class="more" href="{{ '/presentations/' | relative_url }}">All presentations {% include icon.html name="arrow" %}</a>
+    </div>
+    {% for talk in site.data.presentations limit:4 %}
+      <article class="recent-talk">
+        <div class="talk-meta">{% include talk-meta.html %}</div>
+        <div>
+          {% include meeting.html %}
+          <p>{{ talk.title | escape }}</p>
         </div>
+        <a class="more" href="{{ '/presentations/' | relative_url }}#{{ talk.id }}" aria-label="Details for {{ talk.meeting | escape }}">Details {% include icon.html name="arrow" %}</a>
+      </article>
+    {% endfor %}
+  </div>
+</section>
 
-        <dl class="fact-list">
-          <div>
-            <dt>Affiliation</dt>
-            <dd><a href="https://www-aos.eps.s.u-tokyo.ac.jp/index.html" target="_blank" rel="noopener noreferrer">Atmospheric and Oceanic Science Group</a></dd>
-          </div>
-          <div>
-            <dt>Department</dt>
-            <dd><a href="https://www.eps.s.u-tokyo.ac.jp" target="_blank" rel="noopener noreferrer">Earth and Planetary Science</a></dd>
-          </div>
-          <div>
-            <dt>Current stage</dt>
-            <dd>PhD student since 2025/10</dd>
-          </div>
-          <div>
-            <dt>Location</dt>
-            <dd>Tokyo, Japan</dd>
-          </div>
-        </dl>
-      </div>
+<section class="wrap section background">
+  <div class="profile">
+    <img src="{{ '/assets/photos/me.webp' | relative_url }}" width="733" height="1100" alt="Peien Xu in front of the clock tower at The University of Tokyo" loading="lazy">
+    <p>{% include affiliation.html %}</p>
+    <span>{% include icon.html name="pin" %} Tokyo, Japan</span>
+  </div>
+  <div>
+    <h2>Education</h2>
+    <div class="timeline">
+      <article>
+        <span>Oct 2025 – present</span>
+        <h3>PhD student in Physical Oceanography</h3>
+        <p>The University of Tokyo</p>
+        <p>Advised by <a href="https://www-aos.eps.s.u-tokyo.ac.jp/~tozuka/indexe.html" target="_blank" rel="noopener noreferrer">Assoc. Prof. Tomoki Tozuka</a></p>
+      </article>
+      <article>
+        <span>Oct 2023 – Sep 2025</span>
+        <h3>Master’s in Physical Oceanography</h3>
+        <p>The University of Tokyo</p>
+        <p>Research on long-lived cyclonic eddies off Western Australia, advised by <a href="https://www-aos.eps.s.u-tokyo.ac.jp/~tozuka/indexe.html" target="_blank" rel="noopener noreferrer">Assoc. Prof. Tomoki Tozuka</a></p>
+      </article>
+      <article>
+        <span>Sep 2019 – Jul 2023</span>
+        <h3>Bachelor’s in Marine Biotechnology</h3>
+        <p>Xiamen University Malaysia</p>
+        <p>Advised by <a href="https://mel2.xmu.edu.cn/liu/" target="_blank" rel="noopener noreferrer">Prof. Zhiyu Liu</a> and <a href="https://www.xmu.edu.my/staff/robin-robertson" target="_blank" rel="noopener noreferrer">Prof. Robin Robertson</a></p>
+      </article>
+    </div>
+  </div>
+</section>
 
-      <figure class="hero-figure">
-        <img src="{{ '/gallery/R%3AV%20HAKUHO%20MARU_1.jpg' | relative_url }}"
-          alt="Oceanographic instrument deployment at sea" loading="eager">
-        <figcaption>Shipboard observation during cruise work in the Kuroshio region around Japan.</figcaption>
-      </figure>
-    </section>
-
-    <section class="section">
-      <div class="section-header">
-        <h2>Research</h2>
-        <p>
-          My work is in physical oceanography, with current emphasis on tropical instability waves, chlorophyll
-          variability, mixed layer processes, and ENSO-related upper-ocean variability.
-        </p>
-      </div>
-      <div class="card-grid">
-        <article class="card">
-          <h3>TIW-scale chlorophyll variability</h3>
-          <p>
-            Quantifying bio-physical coupling associated with tropical instability waves and its influence on ENSO.
-          </p>
-        </article>
-        <article class="card">
-          <h3>Mixed layer depth and heating</h3>
-          <p>
-            Examining how mixed layer depth and chlorophyll modulate upper-ocean shortwave heating.
-          </p>
-        </article>
-        <article class="card">
-          <h3>Long-lived cyclonic eddies</h3>
-          <p>
-            Previous undergraduate and master's work on LLCEs off Western Australia in the Leeuwin Current system.
-          </p>
-        </article>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="section-header">
-        <h2>Education</h2>
-        <p>
-          Academic training from marine biotechnology to physical oceanography.
-        </p>
-      </div>
-      <div class="timeline">
-        <article class="entry">
-          <div class="entry-meta">
-            <span>2025/10 - present</span>
-            <span>Doctoral program</span>
-          </div>
-          <h3>The University of Tokyo</h3>
-          <p>Physical Oceanography. Advisor: <a href="https://www-aos.eps.s.u-tokyo.ac.jp/~tozuka/indexe.html" target="_blank" rel="noopener noreferrer">Assoc. Prof. Tomoki Tozuka</a>.</p>
-        </article>
-        <article class="entry">
-          <div class="entry-meta">
-            <span>2023/10 - 2025/09</span>
-            <span>Master's program</span>
-          </div>
-          <h3>The University of Tokyo</h3>
-          <p>Physical Oceanography. Research on long-lived cyclonic eddies off Western Australia. Advisor: <a href="https://www-aos.eps.s.u-tokyo.ac.jp/~tozuka/indexe.html" target="_blank" rel="noopener noreferrer">Assoc. Prof. Tomoki Tozuka</a>.</p>
-        </article>
-        <article class="entry">
-          <div class="entry-meta">
-            <span>2019/09 - 2023/07</span>
-            <span>Bachelor's program</span>
-          </div>
-          <h3>Xiamen University Malaysia</h3>
-          <p>Marine Biotechnology. Advisors: <a href="https://mel2.xmu.edu.cn/liu/" target="_blank" rel="noopener noreferrer">Prof. Zhiyu Liu</a> and <a href="https://www.xmu.edu.my/staff/robin-robertson" target="_blank" rel="noopener noreferrer">Prof. Robin Robertson</a>.</p>
-        </article>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="section-header">
-        <h2>Selected Presentations</h2>
-        <p>Recent entries from the presentation record.</p>
-      </div>
-      <div class="presentation-list">
-        <article class="entry">
-          <div class="entry-meta">
-            <span>2026/09</span>
-            <span>The Oceanographic Society of Japan 2026 Fall Meeting</span>
-            <span class="presentation-status">Upcoming oral</span>
-          </div>
-          <h3>Phase-Dependent Mixed-Layer Heat Budget of Tropical Instability Waves in the Eastern Equatorial Pacific</h3>
-          <p>
-            Peien Xu, Tomoki Tozuka, Yoshikazu Sasai<br>
-            <a href="https://kaiyo-gakkai.jp/annual_meeting/2026fw/" target="_blank" rel="noopener noreferrer">Meeting page</a>
-          </p>
-        </article>
-        <article class="entry">
-          <div class="entry-meta">
-            <span>2026/08/06</span>
-            <span>Asia Oceania Geosciences Society 2026</span>
-            <span class="presentation-status">Upcoming oral</span>
-            <span>Volunteer</span>
-          </div>
-          <h3>Phase-Dependent Mixed-Layer Heat Budget of Tropical Instability Waves in the Eastern Equatorial Pacific</h3>
-          <p>
-            Peien Xu, Tomoki Tozuka, Yoshikazu Sasai<br>
-            <a href="https://www.asiaoceania.org/AOGS2026/Master-Program" target="_blank" rel="noopener noreferrer">Master program</a>
-          </p>
-        </article>
-        <article class="entry">
-          <div class="entry-meta">
-            <span>2026/05</span>
-            <span>JpGU-AGU Joint Meeting 2026</span>
-            <span>Oral</span>
-          </div>
-          <h3>Modulation of Upper-Ocean Shortwave Heating by Mixed Layer Depth and Chlorophyll associated with Tropical Instability Waves</h3>
-          <p><a href="https://www.jpgu.org/meeting_j2026/sessionlist_jp/detail/A-OS19.html" target="_blank" rel="noopener noreferrer">Session page</a></p>
-        </article>
-        <article class="entry">
-          <div class="entry-meta">
-            <span>2025/07/28</span>
-            <span>AOGS 2025</span>
-            <span>Oral</span>
-          </div>
-          <h3>On Long-Lived Cyclonic Eddies off Western Australia: from Statistics to Energy Analysis</h3>
-        </article>
-      </div>
-      <div class="action-row">
-        <a class="button" href="{{ '/presentations/' | relative_url }}">All presentations</a>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="section-header">
-        <h2>Experience</h2>
-        <p>
-          Research support and shipboard observation experience relevant to oceanographic work.
-        </p>
-      </div>
-      <div class="two-column">
-        <article class="card">
-          <h3>JST SPRING Program</h3>
-          <p>2025/10 - 2028/09. Supported by JST and The University of Tokyo through the SPRING GX project.</p>
-        </article>
-        <article class="card">
-          <h3>Master RA</h3>
-          <p>2024/01 - 2025/08. Supported through the Graduate School of Science master's student program.</p>
-        </article>
-        <article class="card">
-          <h3>R/V HAKUHO MARU</h3>
-          <p>KH-25-1 cruise, 2025/02/08 - 2025/03/06. Worked with glider, LADCP, AFP07, VMP2000, UVMP, and XCTD in the Kuroshio region around Japan.</p>
-        </article>
-        <article class="card">
-          <h3>R/V TAN KAH KEE &amp; summer fellowship</h3>
-          <p>XMU training cruise in 2022/08 and MEL Summer Undergraduate Research Fellowship in 2021/07 - 2021/09.</p>
-        </article>
-      </div>
-    </section>
-
-    <section class="section" id="contact">
-      <div class="section-header">
-        <h2>Contact</h2>
-        <p>Email, address, and academic profiles.</p>
-      </div>
-      <div class="contact-strip">
-        <article class="card">
-          <h3>Email</h3>
-          <p>
-            <a href="mailto:pexu@eps.s.u-tokyo.ac.jp">pexu@eps.s.u-tokyo.ac.jp</a><br>
-            <a href="mailto:pe.xu@outlook.com">pe.xu@outlook.com</a>
-          </p>
-        </article>
-        <article class="card">
-          <h3>Address</h3>
-          <p>820, Sci. 1 (West), 7-3-1 Hongo, Tokyo 113-0033, Japan</p>
-        </article>
-        <article class="card">
-          <h3>Profiles</h3>
-          <p>
-            <a href="https://orcid.org/0000-0001-9953-6582" target="_blank" rel="noopener noreferrer">ORCID</a><br>
-            <a href="https://www.researchgate.net/profile/Peien-Xu?ev=hdr_xprf" target="_blank"
-              rel="noopener noreferrer">ResearchGate</a>
-          </p>
-        </article>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <p>&copy; 2026 Peien Xu | Personal academic homepage | <time datetime="2026-07-27">Last updated: July 27, 2026</time></p>
-  </footer>
-</body>
-
-</html>
+<section class="wrap section experience">
+  <h2>Experience</h2>
+  <div>
+    <article>
+      <h3>JST SPRING Program</h3>
+      <p>Oct 2025 – Sep 2028</p>
+      <p>Supported by JST and The University of Tokyo through the SPRING GX project.</p>
+    </article>
+    <article>
+      <h3>R/V Hakuho Maru</h3>
+      <p>Feb 8 – Mar 6, 2025</p>
+      <p>Worked with glider, LADCP, AFP07, VMP2000, UVMP and XCTD systems on cruise KH-25-1 in the Kuroshio region around Japan.</p>
+    </article>
+    <article>
+      <h3>Master’s research assistant</h3>
+      <p>Jan 2024 – Aug 2025</p>
+      <p>Supported through the Graduate School of Science master’s student program.</p>
+    </article>
+    <article>
+      <h3>R/V Tan Kah Kee &amp; summer fellowship</h3>
+      <p>Jul – Sep 2021 and Aug 2022</p>
+      <p>MEL Summer Undergraduate Research Fellowship in 2021 and XMU training cruise in 2022.</p>
+    </article>
+  </div>
+</section>

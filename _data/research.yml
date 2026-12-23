@@ -1,0 +1,17 @@
+- id: waves
+  title: Tropical instability waves
+  summary: How tropical instability waves shape chlorophyll patterns in the equatorial Pacific.
+  detail: My PhD research examines how tropical instability waves (TIWs) redistribute chlorophyll in the eastern equatorial Pacific. I study the coupling between ocean physics and biological processes at the scale of these waves and its role in the El Niño–Southern Oscillation (ENSO).
+  related: woas-2026
+
+- id: heating
+  title: Mixed layer heating
+  summary: How mixed layer depth and chlorophyll influence the amount of sunlight absorbed by the upper ocean.
+  detail: Sunlight penetrates the ocean surface, but only part of that energy stays in the mixed layer. I investigate how changes in mixed layer depth and chlorophyll concentration during a TIW cycle affect shortwave heating and the mixed-layer heat budget.
+  related: jpgu-2026
+
+- id: eddies
+  title: Long-lived cyclonic eddies
+  summary: The distribution and energetics of long-lived eddies in the Leeuwin Current system off Western Australia.
+  detail: My undergraduate and master’s research focused on long-lived cyclonic eddies (LLCEs) off Western Australia. I studied their distribution and analyzed their energetics in the Leeuwin Current system.
+  related: aogs-2025
