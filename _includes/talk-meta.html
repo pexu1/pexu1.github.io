@@ -8,5 +8,5 @@
     {{ talk.date | date: '%b %-d, %Y' }}
   {%- endif -%}
 </time>
-<span class="format {{ talk.type | downcase }}">{{ talk.type }}{% if talk.number %} #{{ talk.number }}{% endif %}</span>
+<span class="format {{ talk.type | downcase }}">{{ talk.type }}</span>
 {% if talk.role %}<span>{{ talk.role }}</span>{% endif %}
